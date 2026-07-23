@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="My Tropical Fruit Garden - A Journey Through Nature's Sweetest Treasures. Learn about home-grown tropical fruits, organic farming, and sustainable gardening.">
+  <title>🍃 My Tropical Fruit Garden | A Journey Through Nature's Sweetest Treasures</title>
+  
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & GLOBAL RESETS
+       ========================================================================== */
+    :root {
+      --forest-green: #1a3823;
+      --leaf-green: #2e6f40;
+      --light-leaf: #43a047;
+      --earth-brown: #5c4033;
+      --golden-yellow: #e6a100;
+      --soft-cream: #f7f5ed;
+      --card-bg: #ffffff;
+      --text-dark: #222522;
+      --text-muted: #555e56;
+      --white: #ffffff;
+      --glass-bg: rgba(255, 255, 255, 0.85);
+      --glass-dark: rgba(26, 56, 35, 0.9);
+      --glass-border: rgba(255, 255, 255, 0.25);
+      --shadow-sm: 0 4px 12px rgba(0,0,0,0.06);
+      --shadow-md: 0 8px 24px rgba(0,0,0,0.1);
+      --shadow-lg: 0 16px 36px rgba(0,0,0,0.15);
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-dark);
+      background-color: var(--soft-cream);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .serif-font {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--forest-green);
+    }
+
+    p {
+      margin-bottom: 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    .section-title-wrapper {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-subtitle {
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--golden-yellow);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      color: var(--forest-green);
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: var(--golden-yellow);
+      margin: 0.75rem auto 0;
+      border-radius: 2px;
+    }
+
+    /* Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--leaf-green), var(--golden-yellow));
+      z-index: 1001;
+      width: 0%;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Scroll Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       NAVIGATION
+       ========================================================================== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      transition: var(--transition);
+      padding: 1.25rem 0;
+    }
+
+    header.scrolled {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-sm);
+      padding: 0.75rem 0;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    header.scrolled .logo {
+      color: var(--forest-green);
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 1.2rem;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.4rem 0.6rem;
+      border-radius: 4px;
+      position: relative;
+    }
+
+    header.scrolled .nav-link {
+      color: var(--text-dark);
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--golden-yellow) !important;
+    }
+
+    header.scrolled .nav-link.active {
+      color: var(--leaf-green) !important;
+      font-weight: 700;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 5px;
+    }
+
+    .mobile-toggle span {
+      display: block;
+      width: 25px;
+      height: 2px;
+      background-color: var(--white);
+      margin: 5px 0;
+      transition: var(--transition);
+    }
+
+    header.scrolled .mobile-toggle span {
+      background-color: var(--forest-green);
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero {
+      height: 100vh;
+      min-height: 650px;
+      position: relative;
+      background: linear-gradient(rgba(26, 56, 35, 0.65), rgba(15, 33, 21, 0.8)), url('cover-image.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--white);
+      padding: 0 1rem;
+    }
+
+    .hero-content {
+      max-width: 850px;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.4rem 1.2rem;
+      background: rgba(230, 161, 0, 0.25);
+      border: 1px solid var(--golden-yellow);
+      border-radius: 50px;
+      color: var(--golden-yellow);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      color: var(--white);
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.1rem, 2vw, 1.5rem);
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-tagline {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 1rem;
+      font-weight: 300;
+    }
+
+    .hero-author {
+      font-size: 1rem;
+      color: var(--golden-yellow);
+      font-style: italic;
+      margin-bottom: 2.5rem;
+      font-weight: 500;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      background-color: var(--golden-yellow);
+      color: var(--forest-green);
+      font-weight: 700;
+      border-radius: 50px;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      border: 2px solid var(--golden-yellow);
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: transparent;
+      color: var(--white);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* ==========================================================================
+       ABOUT MY GARDEN
+       ========================================================================== */
+    .about-section {
+      padding: 7rem 0;
+      background-color: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-text-content {
+      font-size: 1.08rem;
+    }
+
+    .about-text-content p {
+      margin-bottom: 1.5rem;
+      text-align: justify;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .about-feature {
+      background: var(--soft-cream);
+      padding: 1.5rem;
+      border-radius: var(--radius-sm);
+      border-left: 4px solid var(--leaf-green);
+    }
+
+    .about-feature h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+      color: var(--forest-green);
+    }
+
+    .about-feature p {
+      font-size: 0.92rem;
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       FRUIT SECTIONS (ARTICLES)
+       ========================================================================== */
+    .fruit-section {
+      padding: 6rem 0;
+    }
+
+    .fruit-section:nth-child(even) {
+      background-color: var(--soft-cream);
+    }
+
+    .fruit-section:nth-child(odd) {
+      background-color: var(--white);
+    }
+
+    .fruit-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .fruit-section:nth-child(even) .fruit-card {
+      direction: rtl;
+    }
+
+    .fruit-section:nth-child(even) .fruit-card > * {
+      direction: ltr;
+    }
+
+    .fruit-image-wrapper {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .fruit-image-wrapper img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .fruit-image-wrapper:hover img {
+      transform: scale(1.05);
+    }
+
+    .fruit-badge {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: var(--glass-dark);
+      color: var(--golden-yellow);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .fruit-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .fruit-name {
+      font-size: 2.2rem;
+      color: var(--forest-green);
+      margin-bottom: 0.2rem;
+    }
+
+    .botanical-name {
+      font-style: italic;
+      color: var(--earth-brown);
+      font-size: 1.05rem;
+      font-weight: 500;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .origin-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      background-color: rgba(46, 111, 64, 0.1);
+      color: var(--leaf-green);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .fruit-spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.8rem;
+      margin: 1.5rem 0;
+      background: rgba(0,0,0,0.02);
+      padding: 1.2rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .spec-item {
+      font-size: 0.9rem;
+    }
+
+    .spec-item strong {
+      color: var(--forest-green);
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .personal-note {
+      background-color: rgba(230, 161, 0, 0.08);
+      border-left: 3px solid var(--golden-yellow);
+      padding: 1rem 1.2rem;
+      margin-top: 1.5rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.95rem;
+      font-style: italic;
+    }
+
+    .personal-note strong {
+      font-style: normal;
+      color: var(--earth-brown);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    /* ==========================================================================
+       GARDEN STATISTICS
+       ========================================================================== */
+    .stats-section {
+      padding: 5rem 0;
+      background: linear-gradient(135deg, var(--forest-green), #0f2315);
+      color: var(--white);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 2.5rem 1.5rem;
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(8px);
+      transition: var(--transition);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--golden-yellow);
+    }
+
+    .stat-number {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--golden-yellow);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* ==========================================================================
+       FRUIT COMPARISON
+       ========================================================================== */
+    .comparison-section {
+      padding: 6rem 0;
+      background-color: var(--soft-cream);
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .comp-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      border-top: 4px solid var(--leaf-green);
+    }
+
+    .comp-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-5px);
+    }
+
+    .comp-title {
+      font-size: 1.4rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .comp-metric-list {
+      list-style: none;
+    }
+
+    .comp-metric-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.6rem 0;
+      border-bottom: 1px dashed #e0e0e0;
+      font-size: 0.95rem;
+    }
+
+    .comp-metric-item:last-child {
+      border-bottom: none;
+    }
+
+    .comp-metric-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .comp-metric-value {
+      font-weight: 700;
+      color: var(--forest-green);
+    }
+
+    /* ==========================================================================
+       GARDENING TIPS
+       ========================================================================== */
+    .tips-section {
+      padding: 6rem 0;
+      background-color: var(--white);
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .tip-card {
+      background: var(--soft-cream);
+      padding: 2rem;
+      border-radius: var(--radius-md);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tip-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .tip-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .tip-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+    }
+
+    /* ==========================================================================
+       GALLERY
+       ========================================================================== */
+    .gallery-section {
+      padding: 6rem 0;
+      background-color: var(--soft-cream);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      height: 260px;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(26, 56, 35, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      color: var(--white);
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-overlay h4 {
+      color: var(--white);
+      font-size: 1.2rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .gallery-overlay span {
+      font-size: 0.85rem;
+      color: var(--golden-yellow);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      padding: 2rem;
+    }
+
+    .lightbox.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-content {
+      max-width: 900px;
+      max-height: 80vh;
+      position: relative;
+      text-align: center;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 75vh;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .lightbox-caption {
+      color: var(--white);
+      margin-top: 1rem;
+      font-size: 1.1rem;
+      font-family: var(--font-serif);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      color: var(--white);
+      font-size: 2rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    /* ==========================================================================
+       FUN FACTS
+       ========================================================================== */
+    .facts-section {
+      padding: 6rem 0;
+      background-color: var(--white);
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .fact-card {
+      background: linear-gradient(145deg, #ffffff, var(--soft-cream));
+      border: 1px solid #e2ded4;
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .fact-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--golden-yellow);
+    }
+
+    .fact-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--earth-brown);
+      background: rgba(92, 64, 51, 0.1);
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    .fact-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.6rem;
+      color: var(--forest-green);
+    }
+
+    /* ==========================================================================
+       PARALLAX QUOTE SECTION
+       ========================================================================== */
+    .quote-section {
+      padding: 8rem 0;
+      background: linear-gradient(rgba(26, 56, 35, 0.8), rgba(26, 56, 35, 0.8)), url('cover-image.jpg') center/cover fixed no-repeat;
+      color: var(--white);
+      text-align: center;
+    }
+
+    .quote-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .quote-icon {
+      font-size: 3rem;
+      color: var(--golden-yellow);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .quote-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3vw, 2.3rem);
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.4;
+      margin-bottom: 1.5rem;
+    }
+
+    .quote-author {
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--golden-yellow);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       CONTACT SECTION
+       ========================================================================== */
+    .contact-section {
+      padding: 6rem 0;
+      background-color: var(--soft-cream);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3.5rem;
+    }
+
+    .contact-info {
+      background: var(--forest-green);
+      color: var(--white);
+      padding: 3rem 2.5rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-info h3 {
+      color: var(--white);
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .contact-icon {
+      font-size: 1.4rem;
+      color: var(--golden-yellow);
+      line-height: 1;
+    }
+
+    .contact-details h4 {
+      color: var(--golden-yellow);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-details p {
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 0;
+      font-size: 0.95rem;
+    }
+
+    .contact-form-wrapper {
+      background: var(--white);
+      padding: 3rem 2.5rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-form-wrapper h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.4rem;
+      color: var(--forest-green);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid #dcd7cb;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      transition: var(--transition);
+      background-color: #faf9f5;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--leaf-green);
+      background-color: var(--white);
+      box-shadow: 0 0 0 3px rgba(46, 111, 64, 0.15);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    footer {
+      background-color: #0f2315;
+      color: rgba(255, 255, 255, 0.7);
+      padding: 4rem 0 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .footer-title {
+      font-size: 1.6rem;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-tagline {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--golden-yellow);
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+
+    .footer-divider {
+      width: 80px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.15);
+      margin: 2rem auto;
+    }
+
+    .copyright {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE MEDIA QUERIES
+       ========================================================================== */
+    @media (max-width: 992px) {
+      .fruit-card {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .fruit-section:nth-child(even) .fruit-card {
+        direction: ltr;
+      }
+      .fruit-image-wrapper img {
+        height: 380px;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-toggle {
+        display: block;
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: var(--forest-green);
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 3rem 2rem;
+        transition: right 0.4s ease;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .nav-menu.active {
+        right: 0;
+      }
+
+      .nav-link {
+        color: var(--white) !important;
+        font-size: 1.1rem;
+      }
+
+      .fruit-spec-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .quote-section {
+        background-attachment: scroll;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress"></div>
+
+  <!-- ==========================================================================
+     NAVIGATION
+     ========================================================================== -->
+  <header id="header">
+    <div class="container nav-container">
+      <a href="#home" class="logo">
+        🍃 Garden Journal
+      </a>
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About My Garden</a></li>
+        <li><a href="#sapota" class="nav-link">Sapota</a></li>
+        <li><a href="#guava" class="nav-link">Guava</a></li>
+        <li><a href="#papaya" class="nav-link">Papaya</a></li>
+        <li><a href="#passion-fruit" class="nav-link">Passion Fruit</a></li>
+        <li><a href="#rambutan" class="nav-link">Rambutan</a></li>
+        <li><a href="#peanut-butter-fruit" class="nav-link">Peanut Butter Fruit</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#gardening-tips" class="nav-link">Tips</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+     HERO SECTION
+     ========================================================================== -->
+  <section id="home" class="hero">
+    <div class="hero-content reveal">
+      <span class="hero-badge">Organic Sanctuary</span>
+      <h1 class="hero-title">🍃 My Tropical Fruit Garden</h1>
+      <p class="hero-subtitle">A Journey Through Nature's Sweetest Treasures</p>
+      <p class="hero-tagline">Home-Grown Fruits, Fresh Harvests, and Sustainable Gardening</p>
+      <p class="hero-author">Designed, Developed & Written  by ARU.</p>
+      <a href="#about" class="btn">Explore My Garden</a>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     ABOUT MY GARDEN
+     ========================================================================== -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="section-title-wrapper reveal">
+        <span class="section-subtitle">Living In Harmony With Nature</span>
+        <h2 class="section-title">About My Tropical Haven</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text-content reveal">
+          <p>Welcome to my personal green sanctuary. What began as a humble curiosity for planting seeds in backyard soil has blossomed into a lifelong passion for tropical pomology and ecological stewardship. Tending a fruit garden is far more than an agricultural hobby—it is a deeply spiritual partnership with the land, a daily lesson in patience, and a celebration of earth's bountiful intelligence.</p>
+          
+          <p>In our modern, fast-paced world, growing your own fruit brings an irreplaceable sense of grounding. There is an unmatched magic in stepping outside during the crisp morning hours, watching light filter through heavy banana leaves, and harvesting sun-warmed sapotas, crisp guavas, or tangy passion fruits directly from the vine. Every tree in this garden is cultivated using 100% organic methods—rejecting synthetic pesticides and chemical fertilizers in favor of nutrient-rich compost, natural leaf mulching, and beneficial microbial life.</p>
+          
+          <p>Sustainable, home-scale fruit farming creates a thriving micro-ecosystem. By planting diverse perennial species, our garden serves as a vibrant haven for native pollinators, songbirds, helpful insects, and essential soil organisms. Tree canopy foliage absorbs carbon, cools the local climate, conserves ground water, and prevents topsoil erosion. Planting a fruit tree is one of the most generous gifts we can offer to future generations—a living legacy that continues to yield nourish, shade, and beauty year after year.</p>
+
+          <p>Through this journal, I invite you to explore the species thriving in my garden, discover practical organic cultivation techniques, and experience the quiet joy of gathering fresh, nutrient-dense harvests right from your own doorstep.</p>
+
+          <div class="about-highlights">
+            <div class="about-feature">
+              <h4>100% Organic</h4>
+              <p>Zero synthetic chemicals, prioritizing living soil and natural pest management balance.</p>
+            </div>
+            <div class="about-feature">
+              <h4>Biodiversity First</h4>
+              <p>Creating vibrant habitats that attract wild pollinators, birds, and beneficial insects.</p>
+            </div>
+            <div class="about-feature">
+              <h4>Soil Health</h4>
+              <p>Enriching the earth continually with deep mulching, compost teas, and organic matter.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     FRUIT ARTICLES
+     ========================================================================== -->
+  <main id="fruit-sections">
+
+    <!-- FRUIT 1: SAPOTA -->
+    <section id="sapota" class="fruit-section">
+      <div class="container">
+        <article class="fruit-card reveal">
+          <div class="fruit-image-wrapper">
+            <span class="fruit-badge">Tropical Evergreen</span>
+            <img src="sapota.jpg" alt="Fresh Sapota fruit on tree branch">
+          </div>
+          <div class="fruit-content">
+            <div class="fruit-header">
+              <h2 class="fruit-name">Sapota (Chikoo)</h2>
+              <span class="botanical-name">Manilkara zapota</span>
+              <span class="origin-tag">Native to Central America & Mexico</span>
+            </div>
+            <p>The Sapota, affectionately known as Chikoo, is one of the most cherished tropical fruits in my garden. Resting under a dense canopy of glossy, deep-green foliage, this magnificent evergreen tree bears humble brown fruits that conceal an astonishingly sweet, malt-and-caramel flavored interior.</p>
+            <p>When fully ripe, the flesh becomes soft and granular, reminiscent of a pear soaked in brown sugar and maple syrup. The tree is exceptionally resilient, featuring slow growth, strong wind resistance, and a natural defense mechanism via its latex sap, which makes it remarkably hard to pest infestations.</p>
+            
+            <div class="fruit-spec-grid">
+              <div class="spec-item"><strong>Nutritional Value</strong> Rich in Fiber, Vitamin A & C, Iron</div>
+              <div class="spec-item"><strong>Growing Climate</strong> Warm Tropical to Subtropical</div>
+              <div class="spec-item"><strong>Harvest Season</strong> Year-round peak in Spring</div>
+              <div class="spec-item"><strong>Tree Height</strong> 10 to 15 meters</div>
+            </div>
+
+            <p>From an ecological perspective, Sapota trees are environmental powerhouses. Their thick evergreen canopy provides continuous year-round shade and habitat for nesting birds while maintaining high humidity levels beneath the canopy.</p>
+
+            <div class="personal-note">
+              <strong>Gardener's Journal Note:</strong>
+              "I planted my first Sapota sapling five years ago. Watching it develop into a sturdy, dark-green umbrella that yields hundreds of sugary brown gems each year has been one of my rewarding experiences."
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FRUIT 2: GUAVA -->
+    <section id="guava" class="fruit-section">
+      <div class="container">
+        <article class="fruit-card reveal">
+          <div class="fruit-image-wrapper">
+            <span class="fruit-badge">Aromatic Superfood</span>
+            <img src="guava.jpg" alt="Ripe Guava on branch with green leaves">
+          </div>
+          <div class="fruit-content">
+            <div class="fruit-header">
+              <h2 class="fruit-name">Guava</h2>
+              <span class="botanical-name">Psidium guajava</span>
+              <span class="origin-tag">Native to Tropical America</span>
+            </div>
+            <p>Bursting with intoxicating aroma and unmatched crispness, the Guava is an essential staple of any tropical food forest. Famous for containing up to four times the Vitamin C content of a fresh orange, this remarkable fruit tree yields abundantly even with minimal intervention.</p>
+            <p>The tree exhibits striking copper-colored peeling bark and attractive ribbed leaves. Fruits range from white to deep blush pink inside, offering a complex taste balance between sweet tropical punch and subtle floral acidity. Its blossoms emit a divine perfume during early summer mornings, drawing native bees in large numbers.</p>
+            
+            <div class="fruit-spec-grid">
+              <div class="spec-item"><strong>Nutritional Value</strong> High Vitamin C, Lycopene, Dietary Fiber</div>
+              <div class="spec-item"><strong>Growing Climate</strong> Tropical / Subtropical</div>
+              <div class="spec-item"><strong>Harvest Season</strong> Summer to Late Autumn</div>
+              <div class="spec-item"><strong>Tree Height</strong> 3 to 6 meters</div>
+            </div>
+
+            <p>Guavas are exceptionally forgiving for beginner gardeners. They adapt well to various soil conditions, respond brilliantly to regular pruning, and start fruiting within just two years from propagation.</p>
+
+            <div class="personal-note">
+              <strong>Gardener's Journal Note:</strong>
+              "The aroma of ripening guavas on a warm evening breeze is unforgettable. Our local bulbuls and honeybees visit this tree daily—it's a true hub of garden wildlife."
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FRUIT 3: PAPAYA -->
+    <section id="papaya" class="fruit-section">
+      <div class="container">
+        <article class="fruit-card reveal">
+          <div class="fruit-image-wrapper">
+            <span class="fruit-badge">Fast-Growing Delight</span>
+            <img src="papaya.jpg" alt="Papaya tree laden with orange ripe fruit">
+          </div>
+          <div class="fruit-content">
+            <div class="fruit-header">
+              <h2 class="fruit-name">Papaya</h2>
+              <span class="botanical-name">Carica papaya</span>
+              <span class="origin-tag">Native to Mesoamerica</span>
+            </div>
+            <p>With its dramatic umbrella-like crown of giant deeply-lobed leaves, the Papaya tree adds an unmistakable architectural, jungle atmosphere to the garden landscape. Growing at astonishing speeds, a tiny papaya seedling can transform into a fruit-bearing mast within less than ten months.</p>
+            <p>The golden-orange flesh is velvety soft, remarkably refreshing, and prized worldwide for its digestive properties due to the natural digestive enzyme *papain*. Papayas produce fruit continuously along their central trunk, offering an almost non-stop weekly harvest throughout warm seasons.</p>
+
+            <div class="fruit-spec-grid">
+              <div class="spec-item"><strong>Nutritional Value</strong> Enzyme Papain, Papaya Carotene, Vit C & A</div>
+              <div class="spec-item"><strong>Growing Climate</strong> Frost-free Tropical Belts</div>
+              <div class="spec-item"><strong>Harvest Season</strong> Continuous Year-round</div>
+              <div class="spec-item"><strong>Tree Height</strong> 2 to 5 meters</div>
+            </div>
+
+            <p>Because they possess shallow root systems and upright growth, papayas are perfect for filling vertical gaps between larger canopy fruit trees, maximizing yield in small organic spaces.</p>
+
+            <div class="personal-note">
+              <strong>Gardener's Journal Note:</strong>
+              "For breakfast fruit bowls, nothing beats harvesting a sun-ripened papaya right off the tree. Sprinkling it with fresh lime juice highlights its subtle honeyed flavor."
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FRUIT 4: PASSION FRUIT -->
+    <section id="passion-fruit" class="fruit-section">
+      <div class="container">
+        <article class="fruit-card reveal">
+          <div class="fruit-image-wrapper">
+            <span class="fruit-badge">Vibrant Climber</span>
+            <img src="passion-fruit.jpg" alt="Purple Passion Fruit on vine with unique flower">
+          </div>
+          <div class="fruit-content">
+            <div class="fruit-header">
+              <h2 class="fruit-name">Passion Fruit</h2>
+              <span class="botanical-name">Passiflora edulis</span>
+              <span class="origin-tag">Native to South America</span>
+            </div>
+            <p>The Passion Fruit vine is a marvel of nature. Renowned for bearing intricate, otherworldly blossoms that look like delicate art pieces, this fast-growing perennial climber blankets garden fences, trellises, and arbors with lush green leaves and magnificent hanging fruits.</p>
+            <p>As the purple or golden fruits mature, their outer shells crinkle slightly—signaling that the vibrant, gelatinous pulp inside has reached peak sweetness and aromatic intensity. Packed with crunchy seeds and high-antioxidant juice, passion fruit offers an invigorating flavor punch that blends tropical sweetness with tart acidity.</p>
+
+            <div class="fruit-spec-grid">
+              <div class="spec-item"><strong>Nutritional Value</strong> High Fiber, Antioxidants, Vit C & A</div>
+              <div class="spec-item"><strong>Growing Climate</strong> Subtropical to Tropical</div>
+              <div class="spec-item"><strong>Harvest Season</strong> Mid-Summer through Winter</div>
+              <div class="spec-item"><strong>Plant Type</strong> Perennial Climbing Vine</div>
+            </div>
+
+            <p>Passion vines serve as invaluable host plants for beautiful butterfly species while shielding garden walls from harsh afternoon sun, keeping surrounding garden beds micro-climatically cool.</p>
+
+            <div class="personal-note">
+              <strong>Gardener's Journal Note:</strong>
+              "We built a wooden pergola specifically for this vine. Sitting underneath its dense canopy filled with alien-like flowers while picking ripe passion fruits is pure joy."
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FRUIT 5: RAMBUTAN -->
+    <section id="rambutan" class="fruit-section">
+      <div class="container">
+        <article class="fruit-card reveal">
+          <div class="fruit-image-wrapper">
+            <span class="fruit-badge">Exotic Crown</span>
+            <img src="rambutan.jpg" alt="Bright red hairy Rambutan fruit on tree branch">
+          </div>
+          <div class="fruit-content">
+            <div class="fruit-header">
+              <h2 class="fruit-name">Rambutan</h2>
+              <span class="botanical-name">Nephelium lappaceum</span>
+              <span class="origin-tag">Native to Southeast Asia</span>
+            </div>
+            <p>Few sights in the tropical garden rival a Rambutan tree during full harvest season. Cascading clusters of crimson red, soft-spined fruits glow like tiny lanterns against dark emerald green leaves, creating a visual spectacle that leaves every visitor spellbound.</p>
+            <p>Peeling back the soft, hair-like outer rind reveals a translucent, pearl-white aril that is incredibly juicy, floral, and sweet. Related closely to lychees and longans, the Rambutan thrives in warm, humid conditions with abundant organic soil moisture and good drainage.</p>
+
+            <div class="fruit-spec-grid">
+              <div class="spec-item"><strong>Nutritional Value</strong> Vitamin C, Copper, Manganese, Iron</div>
+              <div class="spec-item"><strong>Growing Climate</strong> Humid Equatorial Tropical</div>
+              <div class="spec-item"><strong>Harvest Season</strong> Late Summer to Autumn</div>
+              <div class="spec-item"><strong>Tree Height</strong> 8 to 12 meters</div>
+            </div>
+
+            <p>Though requiring patience and humid microclimates to establish, a mature Rambutan tree becomes the crowning jewel of any tropical fruit collection, rewarding the gardener with seasonal harvests of extraordinary luxury.</p>
+
+            <div class="personal-note">
+              <strong>Gardener's Journal Note:</strong>
+              "Visitors always pause at the Rambutan tree. Its unique appearance makes it look almost mythical, and the fruit’s refreshing, floral nectar makes every bit of care worthwhile."
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FRUIT 6: PEANUT BUTTER FRUIT -->
+    <section id="peanut-butter-fruit" class="fruit-section">
+      <div class="container">
+        <article class="fruit-card reveal">
+          <div class="fruit-image-wrapper">
+            <span class="fruit-badge">Rare Botanical Wonder</span>
+            <img src="peanut-butter-fruit.jpg" alt="Orange Peanut Butter Fruit growing on stem">
+          </div>
+          <div class="fruit-content">
+            <div class="fruit-header">
+              <h2 class="fruit-name">Peanut Butter Fruit</h2>
+              <span class="botanical-name">Bunchosia glandulifera</span>
+              <span class="origin-tag">Native to Central & South America</span>
+            </div>
+            <p>One of the rarest and most fascinating additions to my collection is the Peanut Butter Fruit tree. This attractive, compact tropical shrub yields vibrant orange-red berries whose pulp features a texture and aroma strikingly identical to sweet peanut butter or dried fig paste.</p>
+
+            <p>With an enticing combination of nutty undertones, natural sweetness, and a thick, creamy consistency, this fruit never fails to amaze first-time tasters. The small tree blooms with cheerful yellow flowers in clusters throughout the warm months, quickly turning into abundant crops of edible berries.</p>
+
+            <div class="fruit-spec-grid">
+              <div class="spec-item"><strong>Nutritional Value</strong> Carotenoids, Natural Sugars, Antioxidants</div>
+              <div class="spec-item"><strong>Growing Climate</strong> Warm Subtropical / Tropical</div>
+              <div class="spec-item"><strong>Harvest Season</strong> Multiple flushes Spring to Autumn</div>
+              <div class="spec-item"><strong>Tree Height</strong> 2 to 4 meters</div>
+            </div>
+
+            <p>Its compact stature makes it ideal for smaller gardens or container cultivation, offering garden enthusiasts an exotic flavor experience unavailable in standard grocery stores.</p>
+
+            <div class="personal-note">
+              <strong>Gardener's Journal Note:</strong>
+              "Offering guests a fresh berry that tastes like smooth peanut butter jam is always a delight. It's proof of how diverse and whimsical nature can be."
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+     GARDEN STATISTICS
+     ========================================================================== -->
+  <section class="stats-section" id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card reveal">
+          <div class="stat-number" data-target="6">0</div>
+          <div class="stat-label">Fruit Varieties</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-number" data-target="100">0</div>
+          <div class="stat-label">% Home Grown</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-number" data-target="100">0</div>
+          <div class="stat-label">% Organic Care</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-number" data-target="4">0</div>
+          <div class="stat-label">Seasonal Harvests</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     FRUIT COMPARISON
+     ========================================================================== -->
+  <section id="comparison" class="comparison-section">
+    <div class="container">
+      <div class="section-title-wrapper reveal">
+        <span class="section-subtitle">At A Glance</span>
+        <h2 class="section-title">Fruit Profile Comparison</h2>
+      </div>
+      
+      <div class="comparison-grid">
+        <!-- Card 1 -->
+        <div class="comp-card reveal">
+          <h3 class="comp-title">Sapota <span>🍯</span></h3>
+          <ul class="comp-metric-list">
+            <li class="comp-metric-item"><span class="comp-metric-label">Sweetness Level</span><span class="comp-metric-value">Very High (Malty)</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Vitamin Profile</span><span class="comp-metric-value">Rich in A, B & C</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Harvest Season</span><span class="comp-metric-value">Year-round</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Tree Size</span><span class="comp-metric-value">Medium to Large</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Water Demand</span><span class="comp-metric-value">Moderate</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Growth Rate</span><span class="comp-metric-value">Slow & Steady</span></li>
+          </ul>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="comp-card reveal">
+          <h3 class="comp-title">Guava <span>🍋</span></h3>
+          <ul class="comp-metric-list">
+            <li class="comp-metric-item"><span class="comp-metric-label">Sweetness Level</span><span class="comp-metric-value">Medium-Sweet / Tart</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Vitamin Profile</span><span class="comp-metric-value">Ultra High Vit C</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Harvest Season</span><span class="comp-metric-value">Autumn & Winter</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Tree Size</span><span class="comp-metric-value">Compact / Medium</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Water Demand</span><span class="comp-metric-value">Moderate</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Growth Rate</span><span class="comp-metric-value">Fast</span></li>
+          </ul>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="comp-card reveal">
+          <h3 class="comp-title">Papaya <span>🧡</span></h3>
+          <ul class="comp-metric-list">
+            <li class="comp-metric-item"><span class="comp-metric-label">Sweetness Level</span><span class="comp-metric-value">Mildly Sweet</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Vitamin Profile</span><span class="comp-metric-value">Papain, Vit A & C</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Harvest Season</span><span class="comp-metric-value">Continuous</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Tree Size</span><span class="comp-metric-value">Slender Vertical</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Water Demand</span><span class="comp-metric-value">High (Good Drainage)</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Growth Rate</span><span class="comp-metric-value">Very Fast</span></li>
+          </ul>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="comp-card reveal">
+          <h3 class="comp-title">Passion Fruit <span>🌺</span></h3>
+          <ul class="comp-metric-list">
+            <li class="comp-metric-item"><span class="comp-metric-label">Sweetness Level</span><span class="comp-metric-value">Tangy & Aromatic</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Vitamin Profile</span><span class="comp-metric-value">High Antioxidants</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Harvest Season</span><span class="comp-metric-value">Summer to Autumn</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Tree Size</span><span class="comp-metric-value">Vine / Trellis</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Water Demand</span><span class="comp-metric-value">Regular Moisture</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Growth Rate</span><span class="comp-metric-value">Rapid Vine</span></li>
+          </ul>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="comp-card reveal">
+          <h3 class="comp-title">Rambutan <span>🔴</span></h3>
+          <ul class="comp-metric-list">
+            <li class="comp-metric-item"><span class="comp-metric-label">Sweetness Level</span><span class="comp-metric-value">Sweet & Floral</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Vitamin Profile</span><span class="comp-metric-value">Copper, Vit C</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Harvest Season</span><span class="comp-metric-value">Late Summer</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Tree Size</span><span class="comp-metric-value">Large Canopy</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Water Demand</span><span class="comp-metric-value">High Humidity</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Growth Rate</span><span class="comp-metric-value">Moderate</span></li>
+          </ul>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="comp-card reveal">
+          <h3 class="comp-title">Peanut Butter Fruit <span>🥜</span></h3>
+          <ul class="comp-metric-list">
+            <li class="comp-metric-item"><span class="comp-metric-label">Sweetness Level</span><span class="comp-metric-value">Rich & Nutty</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Vitamin Profile</span><span class="comp-metric-value">Carotenoids & Fibers</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Harvest Season</span><span class="comp-metric-value">Multiple Flushes</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Tree Size</span><span class="comp-metric-value">Small / Shrub</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Water Demand</span><span class="comp-metric-value">Moderate</span></li>
+            <li class="comp-metric-item"><span class="comp-metric-label">Growth Rate</span><span class="comp-metric-value">Moderate</span></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     GARDENING TIPS
+     ========================================================================== -->
+  <section id="gardening-tips" class="tips-section">
+    <div class="container">
+      <div class="section-title-wrapper reveal">
+        <span class="section-subtitle">Cultivation Wisdom</span>
+        <h2 class="section-title">Organic Gardening Tips</h2>
+      </div>
+
+      <div class="tips-grid">
+        <div class="tip-card reveal">
+          <span class="tip-icon">💧</span>
+          <h3>Deep Watering Practices</h3>
+          <p>Water deeply and infrequently rather than shallow daily sprinklings. Deep watering encourages roots to burrow down, building drought resilience during hot summer spells.</p>
+        </div>
+
+        <div class="tip-card reveal">
+          <span class="tip-icon">🍂</span>
+          <h3>Organic Mulching</h3>
+          <p>Maintain a 3-4 inch layer of organic leaf mulch or wood chips around fruit tree bases. Mulch conserves moisture, regulates soil temperature, and builds humus over time.</p>
+        </div>
+
+        <div class="tip-card reveal">
+          <span class="tip-icon">🌱</span>
+          <h3>Compost & Bio-Nutrition</h3>
+          <p>Feed trees biannually with well-rotted farmyard manure, worm castings, and compost teas to supply essential macronutrients and beneficial microbial life.</p>
+        </div>
+
+        <div class="tip-card reveal">
+          <span class="tip-icon">✂️</span>
+          <h3>Strategic Pruning</h3>
+          <p>Prune tree centers to allow sunlight penetration and airflow. Removing dead or crossing branches prevents fungal diseases and boosts fruit quality.</p>
+        </div>
+
+        <div class="tip-card reveal">
+          <span class="tip-icon">🐞</span>
+          <h3>Natural Pest Control</h3>
+          <p>Promote ecological balance by planting marigolds, neem, and flowering herbs to attract beneficial ladybugs and parasitic wasps that keep pests in check.</p>
+        </div>
+
+        <div class="tip-card reveal">
+          <span class="tip-icon">🌤️</span>
+          <h3>Seasonal Soil Care</h3>
+          <p>Aerate root zones gently prior to monsoon rainy seasons and apply rock dust or wood ash to enrich soil with essential trace minerals and micro-nutrients.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     GALLERY
+     ========================================================================== -->
+  <section id="gallery" class="gallery-section">
+    <div class="container">
+      <div class="section-title-wrapper reveal">
+        <span class="section-subtitle">Visual Harvest</span>
+        <h2 class="section-title">Garden Gallery</h2>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item reveal" onclick="openLightbox('cover-image.jpg', 'My Tropical Fruit Garden Oasis')">
+          <img src="cover-image.jpg" alt="Tropical Fruit Garden View">
+          <div class="gallery-overlay">
+            <h4>Garden Landscape</h4>
+            <span>Click to View</span>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" onclick="openLightbox('sapota.jpg', 'Sapota (Chikoo) Tree Branch with Ripening Fruit')">
+          <img src="sapota.jpg" alt="Sapota Fruit">
+          <div class="gallery-overlay">
+            <h4>Sapota (Chikoo)</h4>
+            <span>Click to View</span>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" onclick="openLightbox('guava.jpg', 'Fresh Organic Guavas on the Tree')">
+          <img src="guava.jpg" alt="Guava Fruit">
+          <div class="gallery-overlay">
+            <h4>Guava Harvest</h4>
+            <span>Click to View</span>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" onclick="openLightbox('papaya.jpg', 'Papaya Tree with Golden Ripening Fruits')">
+          <img src="papaya.jpg" alt="Papaya Tree">
+          <div class="gallery-overlay">
+            <h4>Papaya Cluster</h4>
+            <span>Click to View</span>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" onclick="openLightbox('passion-fruit.jpg', 'Passion Fruit Flower and Vine')">
+          <img src="passion-fruit.jpg" alt="Passion Fruit Vine">
+          <div class="gallery-overlay">
+            <h4>Passion Vine</h4>
+            <span>Click to View</span>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" onclick="openLightbox('rambutan.jpg', 'Exotic Red Rambutan Fruit Cluster')">
+          <img src="rambutan.jpg" alt="Rambutan Fruit">
+          <div class="gallery-overlay">
+            <h4>Rambutan Cluster</h4>
+            <span>Click to View</span>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" onclick="openLightbox('peanut-butter-fruit.jpg', 'Peanut Butter Fruit Berries')">
+          <img src="peanut-butter-fruit.jpg" alt="Peanut Butter Fruit">
+          <div class="gallery-overlay">
+            <h4>Peanut Butter Berry</h4>
+            <span>Click to View</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-content">
+      <button class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="Zoomed view">
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+     FUN FACTS
+     ========================================================================== -->
+  <section class="facts-section" id="fun-facts">
+    <div class="container">
+      <div class="section-title-wrapper reveal">
+        <span class="section-subtitle">Botanical Curiosities</span>
+        <h2 class="section-title">Garden Fun Facts</h2>
+      </div>
+
+      <div class="facts-grid">
+        <div class="fact-card reveal">
+          <span class="fact-badge">Fastest Growing</span>
+          <h3>Rapid Papayas</h3>
+          <p>Papayas can grow from a tiny seed into a 10-foot fruiting tree in less than 10 months, making them one of the quickest food providers in the plant kingdom!</p>
+        </div>
+
+        <div class="fact-card reveal">
+          <span class="fact-badge">Sweetest Flavor</span>
+          <h3>Nature's Caramel</h3>
+          <p>A fully tree-ripened Sapota fruit registers high sugar concentrations that taste remarkably like brown sugar, malt, and maple syrup combined.</p>
+        </div>
+
+        <div class="fact-card reveal">
+          <span class="fact-badge">Highest Vitamin C</span>
+          <h3>Guava Powerhouse</h3>
+          <p>A single fresh guava fruit packs over 200mg of Vitamin C—nearly four times higher than an average orange!</p>
+        </div>
+
+        <div class="fact-card reveal">
+          <span class="fact-badge">Most Exotic</span>
+          <h3>Flavor Illusionist</h3>
+          <p>Peanut Butter Fruit pulp mimics the texture and taste of sweet peanut butter jam so closely that people often mistake it for a processed spread!</p>
+        </div>
+
+        <div class="fact-card reveal">
+          <span class="fact-badge">Favorite Summer Fruit</span>
+          <h3>Chilled Rambutan</h3>
+          <p>In hot tropical months, eating chilled freshly-harvested rambutans is revered as one of nature's most hydrating and cooling treats.</p>
+        </div>
+
+        <div class="fact-card reveal">
+          <span class="fact-badge">Wildlife Magnet</span>
+          <h3>Bee Haven</h3>
+          <p>Guava and passion fruit blossoms produce huge quantities of sweet nectar, making them top favorites for native pollinators and honeybees.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     INSPIRATIONAL QUOTE
+     ========================================================================== -->
+  <section class="quote-section">
+    <div class="container">
+      <div class="quote-content reveal">
+        <div class="quote-icon">“</div>
+        <p class="quote-text">A garden is a promise that tomorrow will bloom with life, color, and sweetness.</p>
+        <span class="quote-author">— The Garden Journal</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     CONTACT SECTION
+     ========================================================================== -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="section-title-wrapper reveal">
+        <span class="section-subtitle">Connect With Us</span>
+        <h2 class="section-title">Get In Touch</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <h3>📍 My Tropical Garden</h3>
+          <p style="color: rgba(255,255,255,0.8); margin-bottom: 2rem;">Have questions about tropical fruit trees, organic composting, or visiting our home orchard? Drop a message!</p>
+          
+          <div class="contact-item">
+            <span class="contact-icon">📧</span>
+            <div class="contact-details">
+              <h4>Email</h4>
+              <p>Aru@gmail.com.com</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-icon">📞</span>
+            <div class="contact-details">
+              <h4>Phone</h4>
+              <p>+919700000000</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-icon"></span>
+            <div class="contact-details">
+              <h4></h4>
+              <p></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper reveal">
+          <h3>Send A Message</h3>
+          <form onsubmit="event.preventDefault(); alert('Thank you for reaching out! Happy gardening!');">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" class="form-control" placeholder="Jane Doe" required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Your Email</label>
+              <input type="email" id="email" class="form-control" placeholder="jane@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" class="form-control" placeholder="Fruit Gardening Query" required>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" class="form-control" placeholder="Share your gardening experience or ask a question..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%; text-align: center;">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     FOOTER
+     ========================================================================== -->
+  <footer>
+    <div class="container">
+      <h3 class="footer-title">My Tropical Fruit Garden</h3>
+      <p class="footer-tagline">Growing Nature One Tree at a Time</p>
+      <div class="footer-divider"></div>
+      <p class="copyright">&copy; 2026 My Garden Journal. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+     JAVASCRIPT INTERACTIVITY
+     ========================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // --- 1. Sticky Navigation & Scroll Progress Indicator ---
+      const header = document.getElementById('header');
+      const progressBar = document.getElementById('scroll-progress');
+
+      window.addEventListener('scroll', () => {
+        // Sticky Header Glassmorphism
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+
+        // Progress Bar Width
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        progressBar.style.width = scrolled + '%';
+      });
+
+      // --- 2. Mobile Menu Toggle ---
+      const mobileToggle = document.getElementById('mobile-toggle');
+      const navMenu = document.getElementById('nav-menu');
+
+      mobileToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+      });
+
+      // Close mobile menu when a nav link is clicked
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          navMenu.classList.remove('active');
+        });
+      });
+
+      // --- 3. Scroll Reveal Animations (IntersectionObserver) ---
+      const revealElements = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, { threshold: 0.15 });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+
+      // --- 4. Active Navigation Link Highlighting on Scroll ---
+      const sections = document.querySelectorAll('section, main > section');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      window.addEventListener('scroll', () => {
+        let currentSection = '';
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop - 120;
+          const sectionHeight = section.clientHeight;
+          if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+            currentSection = section.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${currentSection}`) {
+            link.classList.add('active');
+          }
+        });
+      });
+
+      // --- 5. Animated Counter Stats ---
+      const statNumbers = document.querySelectorAll('.stat-number');
+      let statsAnimated = false;
+
+      const statsSection = document.getElementById('stats');
+      const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !statsAnimated) {
+            statNumbers.forEach(stat => {
+              const target = +stat.getAttribute('data-target');
+              let count = 0;
+              const speed = Math.ceil(target / 40);
+              const updateCount = () => {
+                count += speed;
+                if (count < target) {
+                  stat.innerText = count;
+                  setTimeout(updateCount, 40);
+                } else {
+                  stat.innerText = target + (target === 100 ? '%' : '+');
+                }
+              };
+              updateCount();
+            });
+            statsAnimated = true;
+          }
+        });
+      }, { threshold: 0.3 });
+
+      if (statsSection) statsObserver.observe(statsSection);
+    });
+
+    // --- 6. JavaScript Lightbox Functions ---
+    function openLightbox(src, captionText) {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+
+      lightboxImg.src = src;
+      lightboxCaption.innerText = captionText;
+      lightbox.classList.add('active');
+    }
+
+    function closeLightbox(event) {
+      // Close if clicked on close button or outer background wrapper
+      if (event.target.id === 'lightbox' || event.target.className === 'lightbox-close') {
+        document.getElementById('lightbox').classList.remove('active');
+      }
+    }
+  </script>
+</body>
+</html>
